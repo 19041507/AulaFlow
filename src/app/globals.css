@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --af-black: #050505;
+  --af-cyan: #63E3FF;
+  --af-blue: #2FA7FF;
+  --af-purple: #7A2CFF;
+  --af-magenta: #E548FF;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(99, 227, 255, 0.14), transparent 34rem),
+    radial-gradient(circle at 78% 8%, rgba(122, 44, 255, 0.18), transparent 32rem),
+    radial-gradient(circle at 60% 95%, rgba(229, 72, 255, 0.1), transparent 28rem),
+    #050505;
+  color: #ffffff;
+}
+a { color: inherit; text-decoration: none; }
+input, textarea, select, button { font: inherit; }
+input, textarea, select { outline: none; }
+
+@layer components {
+  .glass-card {
+    @apply border border-white/10 bg-white/[0.045] shadow-2xl shadow-black/20 backdrop-blur-xl;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-[#63E3FF]/30 hover:bg-white/[0.07] hover:shadow-[#63E3FF]/10;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#63E3FF] via-white to-[#E548FF] bg-clip-text text-transparent;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#63E3FF] to-[#7A2CFF] px-5 py-3 font-bold text-white shadow-lg shadow-[#7A2CFF]/20 transition hover:scale-[1.02] hover:shadow-[#63E3FF]/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-semibold text-white/85 transition hover:border-white/20 hover:bg-white/10 hover:text-white;
+  }
+
+  .danger-button {
+    @apply inline-flex items-center justify-center rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-2 font-semibold text-red-200 transition hover:bg-red-500/20 disabled:opacity-60;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white placeholder:text-white/35 transition focus:border-[#63E3FF]/70 focus:ring-2 focus:ring-[#63E3FF]/20;
+  }
+
+  .label-text {
+    @apply text-sm font-semibold text-white/75;
+  }
+
+  .chip {
+    @apply rounded-full border border-[#63E3FF]/20 bg-[#63E3FF]/10 px-3 py-1 text-xs font-bold text-[#9DEEFF];
+  }
+}

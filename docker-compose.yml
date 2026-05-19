@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    container_name: aulaflow_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: aulaflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: aulaflow_app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/aulaflow?schema=public
+      AUTH_SECRET: docker-local-secret-change-me
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

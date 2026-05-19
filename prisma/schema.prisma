@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    String       @id @default(uuid())
+  name                  String
+  email                 String       @unique
+  passwordHash          String
+  institution           String?
+  course                String?
+  area                  String?
+  teachingLevel         String?
+  aiTone                String?      @default("Prático, claro e direto")
+  recommendationProfile String?      @default("Recomendações objetivas com exemplos aplicáveis")
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+  lessonPlans           LessonPlan[]
+}
+
+model LessonPlan {
+  id               String   @id @default(uuid())
+  title            String
+  objective        String
+  summary          String
+  scheduledDate    DateTime
+  discipline       String
+  contents         String[] @default([])
+  supportResources String[] @default([])
+  tags             String[] @default([])
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  userId           String?
+  user             User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
